@@ -18,8 +18,9 @@ _start:
         .type   __epos_app_entry, function
 __epos_app_entry:
         call    main
-        addi    sp, sp, -8
+        addi    sp, sp, -16
         sd      a0, 0(sp)   // save main's return value to be used by exit()
         call    _fini
         ld      a0, 0(sp)
+        addi    sp, sp, 16
         call    _exit
